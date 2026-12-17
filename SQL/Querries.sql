@@ -41,13 +41,13 @@ SELECT
 FROM client c
 LEFT JOIN reservation r ON c.client_id = r.client_id
 WHERE r.reservation_id IS NULL;
---5 
- cars who  are pricer than the average price of all cars 
+--5 cars who  are pricer than the average price of all cars 
 SELECT 
     vehicule_id,
     immatriculation,
     marque,
     modele,
+    
     prix_par_jour
 FROM vehicule
 WHERE prix_par_jour > (SELECT AVG(prix_par_jour) FROM vehicule)
